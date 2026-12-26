@@ -1,8 +1,10 @@
 # backend-node
 
-This project is a small Express API for sharing energy data. The server is defined in `server.ts` and listens on port 3000.
+This project is a small Express API for sharing energy data. The server is defined in `src/server.ts` and listens on port 3000.
 
-- `POST /api/energy` accepts energy values as JSON, checks that the required fields are valid numbers, and stores the latest record in memory.
-- `GET /api/energy` returns the latest record, or a 404 response if no data has been submitted.
+- `POST /api/energy` accepts JSON with numeric `energy_fe`, `capacity_fe`, and `percentage` values. `status` is optional; the server adds a timestamp.
+- `GET /api/energy` returns the most recent record, or a 404 response if no data has been submitted.
 
-If the `API_KEY` environment variable is set, POST requests must include the matching `X-API-Key` header. The stored data is cleared when the server restarts.
+Storage is accessed through the `EnergyRepository` interface in `src/repositories/EnergyRepository.ts`. The current `MemoryBufferRepository` implementation uses an in-memory circular buffer with a capacity of 300 records. This keeps storage details separate from the route handlers and allows the implementation to be replaced. Data is cleared when the server restarts.
+
+The server also allows cross-origin requests.
