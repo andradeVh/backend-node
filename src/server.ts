@@ -1,22 +1,14 @@
 import express = require('express');
-
-interface EnergyPayload { 
-    energy_fe: number;
-    capacity_fe: number;
-    percentage: number;
-    status?: string;
-}
-
-interface EnergyRegistry extends EnergyPayload {
-    status: string;
-    timestamp: string;
-}
+import type { EnergyPayload, EnergyRegistry } from './types.js';
+import { MemoryBufferRepository } from './repositories/MemoryBufferRepository.js';
+import type { EnergyRepository } from './repositories/EnergyRepository.js';
 
 const app = express();
 const PORT = 3000;
 const HOST = '0.0.0.0';
+const BUFFER_SIZE = 300
 
-let lastEnergyRegistry: EnergyRegistry | null = null;
+const repository: EnergyRepository = new MemoryBufferRepository(BUFFER_SIZE);
 
 // Define a custom JSON parser middleware with a size limit of 64kb
 app.use(express.json({
@@ -32,6 +24,7 @@ app.use((req, res, next) => {
     next();
 });
 
+// Validate the incoming request body to ensure it matches the EnergyPayload structure
 function isValidEnergyPayload(body: any): body is EnergyPayload {
     if (typeof body !== 'object' || body === null) return false;
     const b = body as Record<string, unknown>;
@@ -43,23 +36,27 @@ function isValidEnergyPayload(body: any): body is EnergyPayload {
            Number.isFinite(b.percentage);
 }
 
-app.post("/api/energy", (req: express.Request, res: express.Response) => {
+
+
+app.post("/api/energy", async (req: express.Request, res: express.Response) => {
 
     if (!isValidEnergyPayload(req.body)) {
         return res.status(400).json({ ok: false, error: "Invalid payload" });
     }
 
-    lastEnergyRegistry = {
+    const registry: EnergyRegistry = {
         energy_fe: req.body.energy_fe,
         capacity_fe: req.body.capacity_fe,
         percentage: req.body.percentage,
         status: typeof req.body.status === 'string' ? req.body.status : 'OK',
         timestamp: new Date().toISOString(),
     };
+    await repository.saveEnergyRegistry(registry);
     return res.json({ ok: true });
 });
 
-app.get("/api/energy", (_req: express.Request, res: express.Response) => {
+app.get("/api/energy", async (_req: express.Request, res: express.Response) => {
+    const lastEnergyRegistry = await repository.getLastEnergyRegistry();
     if (!lastEnergyRegistry) {
         return res.status(404).json({ ok: false, error: "No energy data available" });
     }
