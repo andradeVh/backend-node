@@ -1,7 +1,3 @@
-/* ==========================
-   RESET E CONFIGURAÇÕES
-========================== */
-
 * {
     margin: 0;
     padding: 0;
@@ -32,18 +28,10 @@ body {
     align-items: center;
 }
 
-/* ==========================
-   DASHBOARD
-========================== */
-
 .dashboard {
     width: 100%;
     max-width: 900px;
 }
-
-/* ==========================
-   HEADER
-========================== */
 
 header {
     margin-bottom: 30px;
@@ -61,17 +49,11 @@ header p {
     font-size: 0.95rem;
 }
 
-/* ==========================
-   CARDS
-========================== */
-
 .dashboard {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
 }
-
-/* Header e footer ocupam toda a largura */
 
 header,
 footer {
@@ -103,10 +85,6 @@ footer {
     overflow-wrap: anywhere;
 }
 
-/* ==========================
-   BARRA DE PROGRESSO
-========================== */
-
 .progress {
     background: var(--surface-border);
     height: 10px;
@@ -123,17 +101,9 @@ footer {
     transition: width 0.4s ease;
 }
 
-/* ==========================
-   STATUS
-========================== */
-
 #status {
     color: var(--success);
 }
-
-/* ==========================
-   FOOTER
-========================== */
 
 footer {
     margin-top: 10px;
@@ -145,10 +115,6 @@ footer {
 #connection {
     font-weight: bold;
 }
-
-/* ==========================
-   TABLETS
-========================== */
 
 @media (max-width: 768px) {
     body {
@@ -164,10 +130,6 @@ footer {
         padding: 20px;
     }
 }
-
-/* ==========================
-   SMARTPHONES
-========================== */
 
 @media (max-width: 480px) {
     body {
@@ -202,10 +164,6 @@ footer {
     }
 }
 
-/* ==========================
-   TELAS MUITO PEQUENAS
-========================== */
-
 @media (max-width: 320px) {
     body {
         padding: 18px 12px;
@@ -219,10 +177,6 @@ footer {
         font-size: 1.35rem;
     }
 }
-
-/* ==========================
-   ACESSIBILIDADE
-========================== */
 
 @media (prefers-reduced-motion: reduce) {
     *,

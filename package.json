@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "format": "prettier --write \"src/**/*.ts\" \"public/**/*.html\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"public/**/*.html\""
   },
   "repository": {
     "type": "git",
@@ -23,6 +25,7 @@
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
+    "prettier": "3.10.3",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   },
