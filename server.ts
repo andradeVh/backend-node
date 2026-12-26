@@ -15,10 +15,10 @@ interface EnergyRegistry extends EnergyPayload {
 const app = express();
 const PORT = 3000;
 const HOST = '0.0.0.0';
-const API_KEY = process.env.API_KEY;
 
 let lastEnergyRegistry: EnergyRegistry | null = null;
 
+// Define a custom JSON parser middleware with a size limit of 64kb
 app.use(express.json({
     limit: '64kb',
 }));
@@ -44,9 +44,6 @@ function isValidEnergyPayload(body: any): body is EnergyPayload {
 }
 
 app.post("/api/energy", (req: express.Request, res: express.Response) => {
-    if (API_KEY && req.header("X-API-Key") !== API_KEY) {
-        return res.status(401).json({ ok: false, error: "Unauthorized" });
-    }
 
     if (!isValidEnergyPayload(req.body)) {
         return res.status(400).json({ ok: false, error: "Invalid payload" });
@@ -62,7 +59,7 @@ app.post("/api/energy", (req: express.Request, res: express.Response) => {
     return res.json({ ok: true });
 });
 
-app.get("/api/energy", (req: express.Request, res: express.Response) => {
+app.get("/api/energy", (_req: express.Request, res: express.Response) => {
     if (!lastEnergyRegistry) {
         return res.status(404).json({ ok: false, error: "No energy data available" });
     }
