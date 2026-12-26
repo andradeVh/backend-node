@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Monitor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="dashboard">
+        <header>
+            <h1>Energy Monitor</h1>
+            <p>Monitoramento de energia em tempo real</p>
+        </header>
+
+        <section class="card">
+            <span>Energia armazenada</span>
+            <h2 id="energy">-- FE</h2>
+        </section>
+
+        <section class="card">
+            <span>Capacidade máxima</span>
+            <h2 id="capacity">-- FE</h2>
+        </section>
+
+        <section class="card">
+            <span>Nível de energia</span>
+            <h2 id="percentage">--%</h2>
+            <div class="progress">
+                <div id="progress-bar"></div>
+            </div>
+        </section>
+
+        <section class="card">
+            <span>Status</span>
+            <h2 id="status">Aguardando dados...</h2>
+        </section>
+
+        <footer>
+            <p>Última atualização: <span id="timestamp">--</span></p>
+            <p id="connection">Conectando...</p>
+        </footer>
+    </main>
+</body>
+</html>

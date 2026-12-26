@@ -1,10 +1,10 @@
-import express = require('express');
+import express, { type Request, type Response } from "express";
 import type { EnergyPayload, EnergyRegistry } from './types.js';
 import { MemoryBufferRepository } from './repositories/MemoryBufferRepository.js';
 import type { EnergyRepository } from './repositories/EnergyRepository.js';
 
 const app = express();
-const PORT = 3000;
+const PORT = 8080;
 const HOST = '0.0.0.0';
 const BUFFER_SIZE = 300
 
@@ -14,6 +14,8 @@ const repository: EnergyRepository = new MemoryBufferRepository(BUFFER_SIZE);
 app.use(express.json({
     limit: '64kb',
 }));
+
+app.use(express.static("public"));
 
 app.use((req, res, next) => {
     res.setHeader('Access-Control-Allow-Origin', '*');

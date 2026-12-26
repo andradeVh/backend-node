@@ -1,0 +1,233 @@
+/* ==========================
+   RESET E CONFIGURAÇÕES
+========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #101418;
+    --surface: #1c242c;
+    --surface-border: #303b46;
+    --text: #e5e7eb;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --success: #4ade80;
+    --warning: #facc15;
+    --danger: #f87171;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 40px 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ==========================
+   DASHBOARD
+========================== */
+
+.dashboard {
+    width: 100%;
+    max-width: 900px;
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+header {
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+    color: var(--accent);
+    letter-spacing: -1px;
+}
+
+header p {
+    color: var(--text-muted);
+    margin-top: 8px;
+    font-size: 0.95rem;
+}
+
+/* ==========================
+   CARDS
+========================== */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Header e footer ocupam toda a largura */
+
+header,
+footer {
+    grid-column: 1 / -1;
+}
+
+.card {
+    background: var(--surface);
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid var(--surface-border);
+    min-width: 0;
+
+    transition: border-color 0.2s ease;
+}
+
+.card:hover {
+    border-color: var(--accent);
+}
+
+.card span {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.card h2 {
+    margin-top: 12px;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    overflow-wrap: anywhere;
+}
+
+/* ==========================
+   BARRA DE PROGRESSO
+========================== */
+
+.progress {
+    background: var(--surface-border);
+    height: 10px;
+    border-radius: 10px;
+    margin-top: 18px;
+    overflow: hidden;
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+/* ==========================
+   STATUS
+========================== */
+
+#status {
+    color: var(--success);
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+footer {
+    margin-top: 10px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+#connection {
+    font-weight: bold;
+}
+
+/* ==========================
+   TABLETS
+========================== */
+
+@media (max-width: 768px) {
+    body {
+        padding: 30px 20px;
+        align-items: flex-start;
+    }
+
+    .dashboard {
+        gap: 12px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+}
+
+/* ==========================
+   SMARTPHONES
+========================== */
+
+@media (max-width: 480px) {
+    body {
+        padding: 24px 16px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    header {
+        margin-bottom: 12px;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .card {
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .card h2 {
+        font-size: 1.6rem;
+    }
+
+    footer {
+        margin-top: 8px;
+        font-size: 0.8rem;
+    }
+}
+
+/* ==========================
+   TELAS MUITO PEQUENAS
+========================== */
+
+@media (max-width: 320px) {
+    body {
+        padding: 18px 12px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .card h2 {
+        font-size: 1.35rem;
+    }
+}
+
+/* ==========================
+   ACESSIBILIDADE
+========================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
