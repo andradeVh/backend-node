@@ -17,8 +17,13 @@
     "url": "https://github.com/andradeVh/backend-node/issues"
   },
   "homepage": "https://github.com/andradeVh/backend-node#readme",
-
   "dependencies": {
     "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   }
 }
